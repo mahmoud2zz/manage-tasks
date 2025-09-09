@@ -1,0 +1,53 @@
+<div class="login d-flex justify-content-center align-items-center m-auto">
+    <div class="row w-100">
+      <!-- الصورة -->
+      <div class="col-md-6 p-0 position-relative">
+        <div class="overlay position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-50"></div>
+        <img src="../../../../assets/login.jpg" alt="Register image" class="img-fluid h-100 w-100 object-fit-cover">
+      </div>
+  
+      <!-- الفورم -->
+      <div class="col-md-6 d-flex align-items-center justify-content-center">
+        <div class="box w-75">
+          <h2 class="text-center mb-4">Register</h2>
+  
+          <form [formGroup]="registerForm">
+            <!-- Username -->
+            <div class="mb-3">
+              <label class="form-label">FullName</label>
+              <input type="text" formControlName="fullName"  class="form-control" placeholder="fullName" required>
+              <div class="invalid-feedback">Required</div>
+            </div>
+  
+            <!-- Email -->
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" formControlName="email" class="form-control" placeholder="email" required>
+              <div class="invalid-feedback">Required</div>
+            </div>
+  
+            <!-- Password -->
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" formControlName="password" class="form-control" placeholder="password" required>
+              <div class="invalid-feedback">Required</div>
+            </div>
+  
+            <!-- Confirm Password -->
+            
+  
+            <!-- زرار -->
+            <div class="d-flex justify-content-center mb-3">
+              <button type="submit" class="btn btn-danger w-100" [disabled]="registerForm.invalid" (click)="register()">Create Account</button>
+            </div>
+  
+            <!-- لينك تسجيل الدخول -->
+            <div class="d-flex justify-content-center">
+              <a href="#"  routerLink="/login">Have an Account?</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  

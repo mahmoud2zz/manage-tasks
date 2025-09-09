@@ -1,0 +1,11 @@
+.imageBox {
+    height: 250px;
+    overflow: hidden; /* يمنع خروج الصورة */
+  }
+  
+  .imageBox img {
+    height: 250px;
+    width: 100%;
+    object-fit: cover; /* يخلي الصورة تملا المساحة بدون تشويه */
+  }
+  

@@ -1,0 +1,32 @@
+<nav class="navbar navbar-expand-lg navbar-light">
+  <div class="container">
+    <div class="navbar-brand">Tasks</div>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item active">
+          <a class="nav-link" routerLink="/layout/tasks">All-Tasks</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/layout/add-task">Manage Tasks</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/layout/users">Manage Users</a>
+        </li>
+      </ul>
+
+      
+
+      <ul class="navbar-nav ms-auto"> <!-- استخدم ml-auto لو كنت على Bootstrap 4 -->
+        <li class="nav-item">
+        <button class="btn btn-danger" (click)="logout()">Logout</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <router-outlet></router-outlet>
+</div>

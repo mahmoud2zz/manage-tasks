@@ -1,0 +1,25 @@
+<div class="container border rounded p-3 shadow-sm">
+    <!-- Image -->
+    <div class="imageBox mb-3">
+      <img [src]="'data:image/jpeg;base64,' + task?.imageBase64" class="w-100 rounded">
+    </div>
+  
+    <!-- Title + Button -->
+    <div class="d-flex justify-content-between align-items-baseline my-3">
+      <h1 class="h4 card-title mb-0">{{task?.title}}</h1>
+      <button type="button" class="btn btn-danger" (click)="updateTask()">Complete</button>
+    </div>
+  
+    <!-- Deadline -->
+    <p class="card-subtitle mb-2 text-muted">
+      <strong>Dead-Line Date :</strong> {{task?.deadLine}}
+    </p>
+  
+    <hr>
+  
+    <!-- Description -->
+    <p class="card-text">
+      {{task?.description}}
+    </p>
+  </div>
+  

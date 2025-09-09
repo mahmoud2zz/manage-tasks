@@ -1,0 +1,81 @@
+<div class="container mt-4">
+
+    <!-- Filter Form -->
+    <form [formGroup]="tasksFilter"  class="row g-3 mb-4">
+      <div class="col-md-3">
+        <input type="text" formControlName="title" class="form-control" placeholder="Search">
+      </div>
+      <div class="col-md-2">
+        <select formControlName="userId" class="form-select">
+          <option value="">All Users</option>
+          <option *ngFor="let user of users" [value]="user.id">{{ user.fullName }}</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select formControlName="status" class="form-select">
+          <option value="">All Statuses</option>
+          <option *ngFor="let s of statusList" [value]="s.id">{{ s.name }}</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <input type="date" formControlName="fromDate" class="form-control">
+      </div>
+      <div class="col-md-2">
+        <input type="date" formControlName="toDate" class="form-control">
+      </div>
+      <div class="col-md-1">
+        <button class="btn btn-primary w-100" type="submit"(click)="applyFilter()">Filter</button>
+      </div>
+    </form>
+  
+    <!-- Add Task Button -->
+    <div class="d-flex justify-content-end mb-3">
+      <button class="btn btn-primary" (click)="addTask()">Add Task</button>
+    </div>
+  
+    <!-- Task Table -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Image</th>
+            <th>Title</th>
+            <th>User</th>
+           <th> DeadLine Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of dataSource | paginate: { itemsPerPage: itemsPerPage, currentPage: page }; let i = index">
+            <td>{{ i + 1 + (page - 1) * itemsPerPage }}</td>
+            <td>
+              <img      [src]="'data:image/jpeg;base64,' + item.imageBase64"
+              style="width: 50px; height: 50px; object-fit: cover;">
+            </td>
+            <td>{{ item.title }}</td>
+            <td>{{ item.userName }}</td>
+            <td>{{ item.deadLine | date:'yyyy-MM-dd' }}</td>
+
+            <td>{{ item.status }}</td>
+            <td>
+              <button class="btn btn-sm btn-warning" style="margin-right: 5px;" (click)="sendTask(item)">Edit</button>
+              <button class="btn btn-sm btn-danger" (click)="deleteTask(item.id)" >Delete</button>
+            </td>
+          </tr>
+        </tbody>
+        
+      </table>
+      <pagination-controls 
+  (pageChange)="changePage($event)" 
+  previousLabel="السابق" 
+  nextLabel="التالي">
+</pagination-controls  >
+
+    </div>
+  
+  </div>
+  
+  <!-- Add Task Modal -->
+  

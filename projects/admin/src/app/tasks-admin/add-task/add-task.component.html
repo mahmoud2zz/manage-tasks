@@ -1,0 +1,62 @@
+<div class="container mt-4">
+    <h1> Task</h1>
+  <form [formGroup]="addTaskForm" novalidate>
+    <div class="mb-3">
+      <label class="form-label">Title</label>
+      <input type="text" class="form-control" formControlName="title" placeholder="Title" />
+      <div *ngIf="addTaskForm.get('title')?.touched && addTaskForm.get('title')?.invalid" class="text-danger">
+        Title is required.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">User</label>
+      <select class="form-select" formControlName="userId">
+        <option value="">Select user</option>
+        <option *ngFor="let user of users" [value]="user?.id">{{ user?.fullName }}</option>
+      </select>
+      <div *ngIf="addTaskForm.get('userId')?.touched && addTaskForm.get('userId')?.invalid" class="text-danger">
+        User is required.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">DeadLine</label>
+      <input type="date" class="form-control" formControlName="deadLine" placeholder="DeadLine" />
+      <div *ngIf="addTaskForm.get('deadLine')?.touched && addTaskForm.get('deadLine')?.invalid" class="text-danger">
+        DeadLine is required.
+      </div>
+
+    </div>
+
+     <div class="mb-3">
+      <label class="form-label">Status</label>
+      <select class="form-select" formControlName="status">
+        <option value="">Select status</option>
+        <option *ngFor="let status of statusList" [value]="status.id">{{ status.name }}</option>
+      </select>
+      <div *ngIf="addTaskForm.get('status')?.touched && addTaskForm.get('status')?.invalid" class="text-danger">
+        User is required.
+      </div>
+    </div> 
+   
+
+    <div class="mb-3">
+      <label class="form-label">Image</label>
+      <input type="file" class="form-control" (change)="onImageSelected($event)" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea class="form-control" formControlName="description" placeholder="Task description..."></textarea>
+      <div *ngIf="addTaskForm.get('description')?.touched && addTaskForm.get('description')?.invalid" class="text-danger">
+        Description is required.
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-success px-5"  style="margin-right: 5px;" (click)="createTask()" [disabled]="addTaskForm.invalid|| taskUpdated!=null">Create</button>
+    <button type="submit" class="btn btn-warning px-5" [disabled]="!taskUpdated" (click)="updateTask()">Edide</button>
+
+  </form>
+</div>
+  

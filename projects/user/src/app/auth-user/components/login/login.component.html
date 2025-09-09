@@ -1,0 +1,33 @@
+<div class="login d-flex flex-wrap vh-100">
+    <!-- الصورة -->
+    <div class="col-12 col-md-6 p-0 position-relative">
+      <div class="overlay position-absolute w-100 h-100" style="background-color: rgba(0, 0, 0, 0.6); top: 0; left: 0;"></div>
+      <img src="../../../../assets/login.jpg" alt="login" class="w-100 h-100 object-fit-cover" />
+    </div>
+  
+    <!-- الفورم -->
+    <div class="col-12 col-md-6 d-flex align-items-center justify-content-center">
+      <div class="box w-75">
+        <h2 class="text-center mb-4">Login</h2>
+        <form [formGroup]="loginform" >
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" formControlName="email" class="form-control" placeholder="email" required />
+            <div class="invalid-feedback">required</div>
+          </div>
+        
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" formControlName="password" id="password" class="form-control" placeholder="password" required />
+            <div class="invalid-feedback">required</div>
+          </div>
+  
+          <div class="d-flex justify-content-center">
+            <button type="submit" class="btn btn-danger px-4 ml-5" [disabled]="loginform.invalid" (click)="login()">Login</button>
+          </div>
+          <a href="#"  routerLink="/register">Have an Account?</a>
+        </form>
+      </div>
+    </div>
+  </div>
+  
